@@ -183,7 +183,29 @@ server.listen(process.env.PORT || 3000, "0.0.0.0");
 
 console.log("TOKEN PRESENTE:", Boolean(TOKEN));
 
-client.login(TOKEN)
+client.on("debug", message => {
+  console.log("[DISCORD DEBUG]", message);
+});
+
+client.on("error", error => {
+  console.error("[DISCORD ERROR]", error);
+});
+
+client.on("shardError", error => {
+  console.error("[SHARD ERROR]", error);
+});
+
+client.on("shardReady", () => {
+  console.log("DISCORD GATEWAY CONECTADO");
+});
+
+client.on("shardDisconnect", event => {
+  console.log("DISCORD DESCONECTADO:", event.code);
+});
+
+client.login(TOKEN).catch(error => {
+  console.error("ERROR LOGIN:", error);
+});
   .then(() => console.log("LOGIN COMPLETADO"))
   .catch(error => {
     console.error("ERROR AL CONECTAR CON DISCORD:", error);
