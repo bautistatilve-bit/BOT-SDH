@@ -181,6 +181,10 @@ const server = http.createServer((req, res) => {
 
 server.listen(process.env.PORT || 3000, "0.0.0.0");
 
-client.login(TOKEN).catch(error => {
-  console.error("ERROR AL CONECTAR CON DISCORD:", error);
-});
+console.log("TOKEN PRESENTE:", Boolean(TOKEN));
+
+client.login(TOKEN)
+  .then(() => console.log("LOGIN COMPLETADO"))
+  .catch(error => {
+    console.error("ERROR AL CONECTAR CON DISCORD:", error);
+  });
