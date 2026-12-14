@@ -206,7 +206,7 @@ client.on("shardDisconnect", event => {
 client.login(TOKEN).catch(error => {
   console.error("ERROR LOGIN:", error);
 });
-  .then(() => console.log("LOGIN COMPLETADO"))
-  .catch(error => {
-    console.error("ERROR AL CONECTAR CON DISCORD:", error);
-  });
+  client.login(TOKEN).catch(error => {
+  console.error("ERROR LOGIN:", error);
+});
+
