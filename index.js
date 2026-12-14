@@ -1,4 +1,4 @@
-
+console.log("BOT HOST SDH: INICIANDO CODIGO");
 const http = require("node:http");
 
 const {
