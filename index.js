@@ -203,10 +203,10 @@ client.on("shardDisconnect", event => {
   console.log("DISCORD DESCONECTADO:", event.code);
 });
 
+client.on("shardDisconnect", event => {
+  console.log("DISCORD DESCONECTADO:", event.code);
+});
+
 client.login(TOKEN).catch(error => {
   console.error("ERROR LOGIN:", error);
 });
-  client.login(TOKEN).catch(error => {
-  console.error("ERROR LOGIN:", error);
-});
-
